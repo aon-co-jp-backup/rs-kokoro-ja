@@ -2,6 +2,12 @@
 
 Version / 版: `v0.1.0` (2026-10-28) - https://github.com/aon-co-jp/rs-kokoro-ja/releases/tag/v0.1.0
 
+## Windows
+
+| File | Size | SHA-256 |
+|---|---|---|
+| [kokoro-ja-windows-x86_64-setup.exe](https://github.com/aon-co-jp/rs-kokoro-ja/releases/download/v0.1.0/kokoro-ja-windows-x86_64-setup.exe) | 34.2 MB | b57d639ab2ea7095799b66fd238ac43316303c04dd076ba3c804a237f519c90d |
+
 ## Linux
 
 | File | Size | SHA-256 |
