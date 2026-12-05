@@ -1,5 +1,6 @@
 name: release
 on:
+  workflow_dispatch: {}
   push:
     tags: ["v*"]
 jobs:
@@ -23,6 +24,17 @@ jobs:
         run: |
           mkdir dist && cp target/release/${{ matrix.bin }} dist/ && cp README.md LICENSE NOTICE dist/
           cd dist && 7z a ../${{ matrix.name }}.zip . >/dev/null 2>&1 || zip -r ../${{ matrix.name }}.zip .
+      - name: Build Windows installer (.exe, Inno Setup)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          $v = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME.TrimStart("v") } else { "0.0.0" }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$v" "/DSrcDir=$PWD\dist" "/O$PWD\installer-out" "/Fkokoro-ja-windows-x86_64-setup" "installer\windows\kokoro-ja.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/v')
         with:
-          files: ${{ matrix.name }}.zip
+          files: |
+            ${{ matrix.name }}.zip
+            installer-out/*.exe
